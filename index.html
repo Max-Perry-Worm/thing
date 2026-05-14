@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Password Lock</title>
+
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: #222;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background: #4caf50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Enter Password</h2>
+
+    <input type="password" id="password" placeholder="Password">
+    <br>
+
+    <button onclick="checkPassword()">Unlock</button>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const correctPassword = "Paul Morphy vs. Jules Arnous de Riviere";
+
+    function checkPassword() {
+      const input = document.getElementById("password").value;
+      const message = document.getElementById("message");
+
+      if (input === correctPassword) {
+        message.innerHTML = "Well Well Well";
+        message.style.color = "lime";
+      } else {
+        message.innerHTML = "Wrong Password";
+        message.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>
